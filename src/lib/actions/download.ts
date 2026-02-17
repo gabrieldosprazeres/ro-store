@@ -3,8 +3,7 @@
 import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { logAudit } from "@/lib/services/audit";
-
-const MAX_DOWNLOADS = 5;
+import { MAX_DOWNLOADS } from "@/lib/constants";
 
 interface DownloadResult {
   url: string;
@@ -50,7 +49,7 @@ export async function generateDownloadUrl(
 
   // Generate signed URL (10 minutes)
   const { data: signedUrlData, error: storageError } = await supabase.storage
-    .from("products")
+    .from("product-files")
     .createSignedUrl(order.products.file_path, 600);
 
   if (storageError || !signedUrlData?.signedUrl) {

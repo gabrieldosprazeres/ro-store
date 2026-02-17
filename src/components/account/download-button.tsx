@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Download, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { generateDownloadUrl } from "@/lib/actions/download";
+import { DISCORD_INVITE_URL, MAX_DOWNLOADS } from "@/lib/constants";
 import { toast } from "sonner";
 
 interface DownloadButtonProps {
@@ -15,7 +16,7 @@ interface DownloadButtonProps {
 export function DownloadButton({
   orderId,
   currentDownloads,
-  maxDownloads = 5,
+  maxDownloads = MAX_DOWNLOADS,
 }: DownloadButtonProps) {
   const [loading, setLoading] = useState(false);
   const [remaining, setRemaining] = useState(maxDownloads - currentDownloads);
@@ -51,7 +52,7 @@ export function DownloadButton({
         <p className="text-center text-xs text-muted-foreground">
           Precisa de ajuda?{" "}
           <a
-            href="https://discord.gg/ro-store"
+            href={DISCORD_INVITE_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-primary hover:underline"

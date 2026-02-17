@@ -11,14 +11,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { Globe, Clock } from "lucide-react";
+import { COOLDOWN_DAYS } from "@/lib/constants";
 
 interface IpBindingFormProps {
   licenseId: string;
   currentIp: string | null;
   ipChangedAt: string | null;
 }
-
-const COOLDOWN_DAYS = 30;
 
 function isInCooldown(ipChangedAt: string | null): Date | null {
   if (!ipChangedAt) return null;

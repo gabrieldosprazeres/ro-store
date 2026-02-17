@@ -4,8 +4,7 @@ import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { bindIpSchema } from "@/lib/validators/account";
 import { logAudit } from "@/lib/services/audit";
-
-const COOLDOWN_DAYS = 30;
+import { COOLDOWN_DAYS } from "@/lib/constants";
 
 interface LicenseResult {
   bound_ip: string;
